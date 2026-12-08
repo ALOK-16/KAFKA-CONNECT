@@ -1,0 +1,41 @@
+
+
+# Throwaway MySQL instance just for the Kafka Connect / Debezium exercise.
+# Completely separate from your E-Com project -- different container name,
+# different port, own volume. Safe to delete anytime.
+
+services:
+  mysql-cdc-demo:
+    image: mysql:8.0
+    container_name: mysql-cdc-demo
+    environment:
+      MYSQL_ROOT_PASSWORD: demo123
+      MYSQL_DATABASE: demo
+      MYSQL_USER: demouser
+      MYSQL_PASSWORD: demopass
+    ports:
+      - "3307:3306"
+    command:
+      # enable binlog (required for Debezium/CDC), row-based format, unique server id
+      - --server-id=1
+      - --log-bin=mysql-bin
+      - --binlog-format=ROW
+      - --binlog-row-image=FULL
+    volumes:
+      - mysql-cdc-data:/var/lib/mysql
+
+  elasticsearch:
+    image: elasticsearch:8.19.23
+    container_name: elasticsearch-cdc-demo
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms512m -Xmx512m
+    ports:
+      - "9200:9200"
+    volumes:
+      - elasticsearch-cdc-data:/usr/share/elasticsearch/data
+
+volumes:
+  mysql-cdc-data:
+  elasticsearch-cdc-data:

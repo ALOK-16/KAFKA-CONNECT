@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+*.iml
+
+# Kafka logs and runtime data
+logs/
+data/
+*.log
+*.offsets
+
+# Connector binaries
+*.jar
+*.tar.gz
+
+# Local connector installations
+plugins/
+
+# Backups
+*-backup/
